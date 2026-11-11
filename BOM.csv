@@ -1,0 +1,18 @@
+Item,Section,Part,Quantity,Approx cost (AUD),Supplier,Link,Notes
+1,Electronics,LilyGo T5 4.7in E-Paper S3 V2.3 (ESP32-S3 N16R8),1,65.00,AliExpress,https://www.aliexpress.com/item/1005004647326743.html,Must be the ESP32-S3 version
+2,Electronics,"3.7 V LiPo battery ~2000 mAh, 605060 (~60x50x6 mm), JST-PH 2.0",1,12.00,AliExpress,https://www.aliexpress.com/w/wholesale-605060-lipo-battery-jst.html,Search link: pick 605060 with a PH 2.0 plug
+3,Electronics,10 mm coin vibration motor 3 V (pack of 10),1,5.00,AliExpress,https://www.aliexpress.com/item/1005007703166995.html,Uses 1
+4,Electronics,6x6 mm tact switches (pack of 100),1,3.00,AliExpress,https://www.aliexpress.com/item/1005008112405709.html,Uses 3; match PCB footprint
+5,Electronics,PCM12SMTR SMD slide switch (pack of 10),1,3.00,AliExpress,https://www.aliexpress.com/item/1005004101895988.html,Power switch SW1 (PCM12 footprint on the PCB)
+6,Electronics,AO3400 N-channel MOSFET SOT-23 (pack of 50),1,3.00,AliExpress,https://www.aliexpress.com/item/32855231231.html,Motor driver
+7,Electronics,1N4148 diode (pack of 100),1,2.00,AliExpress,https://www.aliexpress.com/item/1005003237310728.html,Motor flyback; match PCB footprint
+8,Electronics,0805 resistors: 10k and 100 ohm (1 pack of each),1,4.00,AliExpress,https://www.aliexpress.com/item/32702695904.html,"10k: MENU pull-up + gate pull-down (R1, R3); 100 ohm: MOSFET gate (R2)"
+9,Electronics,JST-SH 1.0 mm 6-pin connectors + pre-crimped cable,1,5.00,AliExpress,https://www.aliexpress.com/item/1005004098040339.html,J3 cable; choose 6-pin
+10,Electronics,JST-PH 2.0 mm 2-pin connectors + pre-crimped cable,1,4.00,AliExpress,https://www.aliexpress.com/item/1005002827963237.html,Battery cables
+11,Electronics,microSD card 8-32 GB,1,8.00,AliExpress,https://www.aliexpress.com/item/1005004100092905.html,Format FAT32
+12,Electronics,"Custom grip PCB, 5 pcs + shipping",1,18.00,JLCPCB,https://jlcpcb.com,Upload the Gerbers in PCB/
+13,Enclosure,PLA or PETG filament (~80 g of a 1 kg roll),1,3.00,AliExpress,https://www.aliexpress.com/item/1005006789571723.html,
+14,Enclosure,M2 brass heat-set inserts (pack of 50),1,6.00,AliExpress,https://www.aliexpress.com/item/1005005109518603.html,Uses 10 (4 PCB standoffs + 6 case bosses); choose M2
+15,Enclosure,"M2 screw assortment (4x M2x5, 6x M2x10)",1,6.00,AliExpress,https://www.aliexpress.com/item/32770172952.html,
+16,Enclosure,Thin double-sided foam tape (1 mm),1,3.00,AliExpress,https://www.aliexpress.com/item/1005001168622872.html,4 pads on the LilyGo clamp posts + under the battery
+,,TOTAL,,150.00,,,

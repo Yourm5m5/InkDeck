@@ -1,5 +1,25 @@
+# InkDeck Journal
+
+A pocket e-paper e-reader with physical page-turn buttons, built on the LilyGo T5 4.7" E-Paper S3 and a custom grip PCB.
+
+**Total time: ~28 hours**
+
+| Day | Date | Session | What I worked on | Time |
+|---|---|---|---|---|
+| 1 | 14/10/2026 | 1 of 1 | Planning | ~1 h |
+| 2 | 15/10/2026 | 1 of 2 | Schematic | ~2.5 h |
+| 2 | 15/10/2026 | 2 of 2 | PCB layout + DRC | ~3.5 h |
+| 3 | 17/10/2026 | 1 of 2 | Enclosure setup + front shell | ~4 h |
+| 3 | 17/10/2026 | 2 of 2 | Back cover + button caps | ~3 h |
+| 4 | 18/10/2026 | 1 of 1 | Firmware basics | ~4 h |
+| 5 | 20/10/2026 | 1 of 1 | Firmware documentation | ~3 h |
+| 6 | 22/10/2026 | 1 of 1 | EPUB reader | ~4 h |
+| 7 | 25/10/2026 | 1 of 1 | Buttons, haptics, deep sleep + testing | ~3 h |
+
+---
+
 ## Day 1 – 14/10/2026: Planning InkDeck
-**Time spent:** ~ 1 hours
+**Time spent:** ~1 hour
 
 - Decided to build a DIY e-reader with physical page buttons
 - Picked the LilyGo T5 4.7" E-Paper S3 as the base (ESP32-S3, 960×540 e-paper, SD slot)
@@ -16,8 +36,10 @@
 - [ ] Find the physical pin numbers on the 40-pin header
 - [ ] Draw the schematic in KiCad
 
-## Day 2 – 15/10/2026: InkDeck schematic + PCB
-**Time spent:** ~ 6 hours
+---
+
+## Day 2 – 15/10/2026 (session 1 of 2): Schematic
+**Time spent:** ~2.5 hours
 
 ### What I did
 - Drew the grip PCB schematic in KiCad:
@@ -27,6 +49,16 @@
   - Haptic motor driven by an AO3400 MOSFET, with a 1N4148 flyback diode and
     a 10k gate pull-down (keeps IO45 low at boot, since it's a strapping pin)
   - 6-pin JST-SH connector to the LilyGo GPIOs (IO10, IO39, IO45, IO48, 3V3, GND)
+
+### Next steps
+- [ ] Lay out the PCB
+
+---
+
+## Day 2 – 15/10/2026 (session 2 of 2): PCB layout + DRC
+**Time spent:** ~3.5 hours
+
+### What I did
 - Laid out a 25 × 67 mm board to sit beside the LilyGo inside the case
 - Power on the front layer, button signals on the back, GND fill on both sides
 - Fixed DRC errors → **0 errors, 0 unconnected**
@@ -55,13 +87,15 @@
 - [ ] Enclosure CAD
 - [ ] Firmware (EPUB reader + buttons + deep sleep)
 
-## Day 3 – 17/10/2026: InkDeck enclosure CAD
-**Time spent:** ~7 hours
+---
+
+## Day 3 – 17/10/2026 (session 1 of 2): Enclosure setup + front shell
+**Time spent:** ~4 hours
 
 ### What I did
 - Designed a handheld case for the LilyGo T5 4.7" + my grip PCB
 - Started from a concept + example reference model and dimensioned drawing
-  (made with AI help), then [modelled / adjusted] the parts myself in Fusion 360
+  (made with AI help), then modelled the parts myself in Fusion 360
 - Set up **user parameters** for the board, battery and button positions so I
   can update everything once the real parts arrive
 - Final size: **153 × 72 × 23.5 mm** (a bit smaller than a paperback)
@@ -75,6 +109,16 @@
    - Cut-outs: power-switch slot (top), USB-C (left), microSD + LilyGo button
      pin-holes (bottom)
    - Small recess inside so the tall JST-PH battery connectors fit
+
+### Next steps
+- [ ] Model the back cover and button caps
+
+---
+
+## Day 3 – 17/10/2026 (session 2 of 2): Back cover + button caps
+**Time spent:** ~3 hours
+
+### Parts (continued)
 2. **Back cover**
    - Fence that holds the LiPo battery behind the LilyGo
    - Raised grip ridge behind the buttons so it's comfy to hold one-handed
@@ -108,21 +152,49 @@
 <img width="1125" height="707" alt="image" src="https://github.com/user-attachments/assets/8316e773-5d09-4994-95fb-47c033008cb5" />
 <img width="712" height="619" alt="image" src="https://github.com/user-attachments/assets/4c9166d9-3aa8-4f84-b89e-d44469437411" />
 
-
 ### Next steps
 - [ ] Firmware: EPUB reader, button handling, deep sleep, haptic buzz
 
-## Day 4-12 – 18-25/10/2026: InkDeck firmware
-**Time spent:** ~ 14 hours
+---
+
+## Day 4 – 18/10/2026: Firmware basics
+**Time spent:** ~4 hours
 
 ### What I did
 - Wrote the firmware in PlatformIO (Arduino framework) with the LilyGo-EPD47 e-paper library
-- Split the code into small files so it's easier to follow:
-  - `config.h` – every pin and setting in one place
-  - `buttons.h` – debounced buttons with tap / hold / long press
-  - `haptic.h` – vibration patterns
-  - `epub.cpp` – turns an EPUB into plain text
-  - `main.cpp` – screens, page layout, Wi-Fi upload, sleep and the main loop
+- Reads `.txt` books from the microSD card and shows them on the e-paper
+- **Pages**
+  - Greedy word-wrap: add words to a line until the next one doesn't fit
+  - Page start positions are saved on the SD card, so it can show "57 / 312" and go back
+  - Footer shows the title, page and battery: `57 / 312   70%`
+  - Bookmark saved on every page turn
+- **Wi-Fi upload** – the reader makes its own hotspot so a phone can add books
+- First version of the buttons (PREV / NEXT / MENU) and deep sleep with MENU as the wake button
+
+### Problems I solved
+- IO45 is a strapping pin → the motor pin is set LOW as the very first thing at boot
+
+### Next steps
+- [ ] Document the firmware
+
+---
+
+## Day 5 – 20/10/2026: Firmware documentation
+**Time spent:** ~3 hours
+
+### What I did
+- Wrote `FIRMWARE.md` explaining every part with code snippets and diagrams
+- Commented every section of the code: pins, settings and how each part works
+
+### Next steps
+- [ ] Add EPUB support
+
+---
+
+## Day 6 – 22/10/2026: EPUB reader
+**Time spent:** ~4 hours
+
+### What I did
 - **EPUB reader**
   - An EPUB is a ZIP file full of web pages. The firmware reads the ZIP's file list,
     finds `content.opf` (title + chapter order), unzips each chapter, removes the
@@ -131,11 +203,34 @@
   - Only converts once per book; after that it opens instantly
   - `<p>` = indented paragraph, headings get blank lines, `&amp;` etc. become real characters
   - Every chapter starts on a new page
-- **Pages**
-  - Greedy word-wrap: add words to a line until the next one doesn't fit
-  - Page start positions are saved on the SD card, so it can show "57 / 312" and go back
-  - Footer shows the title, chapter, page and battery: `Ch 3/27   57 / 312   70%`
-  - Bookmark saved on every page turn
+
+### Code snippet
+Unzipping a chapter with the ESP32-S3's built-in ROM function:
+```cpp
+tinfl_status st = tinfl_decompress(d, in, &inBytes, out, out, &outBytes,
+                                   TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF);
+```
+
+### Problems I solved
+- The font doesn't have curly quotes or long dashes → the firmware checks the font
+  and swaps them for `"` and `--`
+- Shop-bought books with DRM can't be read → shows a "This book has DRM" message instead of crashing
+
+### Next steps
+- [ ] Better buttons, vibration patterns and deep sleep
+
+---
+
+## Day 7 – 25/10/2026: Buttons, haptics, deep sleep + testing
+**Time spent:** ~3 hours
+
+### What I did
+- Split the code into small files so it's easier to follow:
+  - `config.h` – every pin and setting in one place
+  - `buttons.h` – debounced buttons with tap / hold / long press
+  - `haptic.h` – vibration patterns
+  - `epub.cpp` – turns an EPUB into plain text
+  - `main.cpp` – screens, page layout, Wi-Fi upload, sleep and the main loop
 - **Buttons**
   - A press only counts once the button has been stable for 25 ms (stops double page turns)
   - Hold NEXT / PREV 0.7 s = jump a chapter
@@ -143,9 +238,6 @@
 - **Haptic buzz** – a different feel for every action
 - **Deep sleep** – after 10 min idle, a 3 s MENU hold, or a nearly flat battery.
   MENU (IO10) wakes it on the same page
-- **Wi-Fi upload** – the reader makes its own hotspot; a phone can add `.epub` / `.txt`
-  books or delete them
-- Wrote `FIRMWARE.md` explaining every part with code snippets and diagrams
 
 ### Controls
 | Button | Reading | Library |
@@ -172,12 +264,6 @@ if (r != raw_) { raw_ = r; changedAt_ = now; }    // still bouncing: restart the
 if (raw_ != stable_ && now - changedAt_ >= DEBOUNCE_MS) stable_ = raw_;
 ```
 
-Unzipping a chapter with the ESP32-S3's built-in ROM function:
-```cpp
-tinfl_status st = tinfl_decompress(d, in, &inBytes, out, out, &outBytes,
-                                   TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF);
-```
-
 Going to sleep:
 ```cpp
 while (digitalRead(PIN_BTN_MENU) == LOW) delay(10);   // never sleep while MENU is held
@@ -190,10 +276,7 @@ esp_deep_sleep_start();
   so MENU now acts when you let go
 - The wake-up press was also opening the library → buttons already held at start-up
   are ignored until released
-- The font doesn't have curly quotes or long dashes → the firmware checks the font
-  and swaps them for `"` and `--`
-- Shop-bought books with DRM can't be read → shows a "This book has DRM" message instead of crashing
-- IO45 is a strapping pin → the motor pin is set LOW as the very first thing at boot
+
 <img width="0" height="0" alt="image" src="https://github.com/user-attachments/assets/1cdd64ca-6c80-4e4b-89fd-7ab4e5b3adec" />
 
 ### Testing
