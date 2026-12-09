@@ -50,6 +50,8 @@ A pocket e-paper e-reader with physical page-turn buttons, built on the LilyGo T
     a 10k gate pull-down (keeps IO45 low at boot, since it's a strapping pin)
   - 6-pin JST-SH connector to the LilyGo GPIOs (IO10, IO39, IO45, IO48, 3V3, GND)
 
+![Grip PCB schematic in KiCad](journal_images/day2_schematic.png)
+
 ### Next steps
 - [ ] Lay out the PCB
 
@@ -109,6 +111,8 @@ A pocket e-paper e-reader with physical page-turn buttons, built on the LilyGo T
    - Cut-outs: power-switch slot (top), USB-C (left), microSD + LilyGo button
      pin-holes (bottom)
    - Small recess inside so the tall JST-PH battery connectors fit
+
+![Front shell, inside view](CAD/images/inkdeck-front-inside.png)
 
 ### Next steps
 - [ ] Model the back cover and button caps
@@ -174,6 +178,8 @@ A pocket e-paper e-reader with physical page-turn buttons, built on the LilyGo T
 ### Problems I solved
 - IO45 is a strapping pin → the motor pin is set LOW as the very first thing at boot
 
+![Greedy word-wrap page layout in main.cpp](journal_images/day4_page_layout_code.png)
+
 ### Next steps
 - [ ] Document the firmware
 
@@ -185,6 +191,8 @@ A pocket e-paper e-reader with physical page-turn buttons, built on the LilyGo T
 ### What I did
 - Wrote `FIRMWARE.md` explaining every part with code snippets and diagrams
 - Commented every section of the code: pins, settings and how each part works
+
+![FIRMWARE.md on GitHub](journal_images/day5_firmware_docs.png)
 
 ### Next steps
 - [ ] Add EPUB support
@@ -215,6 +223,8 @@ tinfl_status st = tinfl_decompress(d, in, &inBytes, out, out, &outBytes,
 - The font doesn't have curly quotes or long dashes → the firmware checks the font
   and swaps them for `"` and `--`
 - Shop-bought books with DRM can't be read → shows a "This book has DRM" message instead of crashing
+
+![EPUB converter: DRM check, container.xml and OPF in epub.cpp](journal_images/day6_epub_code.png)
 
 ### Next steps
 - [ ] Better buttons, vibration patterns and deep sleep
@@ -277,7 +287,7 @@ esp_deep_sleep_start();
 - The wake-up press was also opening the library → buttons already held at start-up
   are ignored until released
 
-<img width="0" height="0" alt="image" src="https://github.com/user-attachments/assets/1cdd64ca-6c80-4e4b-89fd-7ab4e5b3adec" />
+<img alt="image" src="https://github.com/user-attachments/assets/1cdd64ca-6c80-4e4b-89fd-7ab4e5b3adec" />
 
 ### Testing
 - I don't have the parts yet, so the firmware was tested on a computer:
